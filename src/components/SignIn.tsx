@@ -58,7 +58,7 @@ export function SignIn() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="flex items-center justify-center gap-2.5 mb-10">
-          <img src="/logo.png" alt="Sprinkle" width={36} height={36} style={{ width: 36, height: 36, objectFit: 'contain' }} />
+          <img src={`${import.meta.env.BASE_URL}logo.webp`} alt="Sprinkle" width={36} height={36} fetchPriority="high" style={{ width: 36, height: 36, objectFit: 'contain' }} />
           <span className="text-xl font-semibold text-white tracking-tight">Sprinkle</span>
         </div>
 

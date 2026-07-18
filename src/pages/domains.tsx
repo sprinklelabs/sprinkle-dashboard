@@ -101,16 +101,15 @@ export default function DomainsPage() {
                         {r.available ? <CheckCircle className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
                       </div>
                       <span className="flex-1 text-sm font-mono text-white">{r.domain}</span>
-                      {r.price && <span className="text-xs text-white/40">{r.price} {r.currency}/yr</span>}
+                      {r.price != null && (
+                        <span className="text-xs text-white/40">
+                          {r.currency === 'USD' ? `${r.price.toFixed(2)}` : `${r.price} ${r.currency}`}/yr
+                        </span>
+                      )}
                       {r.available && (
-                        <Button
-                          size="sm"
-                          onClick={() => register.mutate(r.domain)}
-                          disabled={register.isPending}
-                          className="h-7 text-xs bg-[#a8ff3e] text-black hover:bg-[#a8ff3e]/90"
-                        >
-                          Register
-                        </Button>
+                        <span className="h-7 px-2.5 flex items-center text-xs font-semibold rounded-md bg-white/5 text-white/30 border border-white/10 select-none cursor-default">
+                          Coming Soon
+                        </span>
                       )}
                     </div>
                   ))}

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import {
   LayoutDashboard, FolderOpen, Cpu, Wallet, Zap, Globe,
   Key, BarChart2, CreditCard, Settings, LogOut, Menu,
-  Sprout, ChevronDown,
+  Sprout, ChevronDown, HardDrive, Terminal,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
@@ -13,16 +13,18 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 const NAV = [
-  { href: '/app', label: 'Overview', icon: LayoutDashboard },
-  { href: '/app/projects', label: 'Projects', icon: FolderOpen },
-  { href: '/app/ai', label: 'AI Playground', icon: Cpu },
-  { href: '/app/wallets', label: 'Wallets', icon: Wallet },
-  { href: '/app/relay', label: 'Relay', icon: Zap },
-  { href: '/app/domains', label: 'Domains', icon: Globe },
-  { href: '/app/keys', label: 'API Keys', icon: Key },
-  { href: '/app/analytics', label: 'Analytics', icon: BarChart2 },
-  { href: '/app/billing', label: 'Billing', icon: CreditCard },
-  { href: '/app/settings', label: 'Settings', icon: Settings },
+  { href: '/app',           label: 'Overview',      icon: LayoutDashboard },
+  { href: '/app/projects',  label: 'Projects',      icon: FolderOpen },
+  { href: '/app/ai',        label: 'AI Playground', icon: Cpu },
+  { href: '/app/files',     label: 'Files',         icon: HardDrive },
+  { href: '/app/domains',   label: 'Domains',       icon: Globe },
+  { href: '/app/wallets',   label: 'Wallets',       icon: Wallet },
+  { href: '/app/relay',     label: 'Relay',         icon: Zap },
+  { href: '/app/compute',   label: 'Compute',       icon: Terminal },
+  { href: '/app/keys',      label: 'API Keys',      icon: Key },
+  { href: '/app/analytics', label: 'Analytics',     icon: BarChart2 },
+  { href: '/app/billing',   label: 'Billing',       icon: CreditCard },
+  { href: '/app/settings',  label: 'Settings',      icon: Settings },
 ];
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -41,7 +43,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     )}>
       {/* Logo */}
       <div className="flex items-center gap-2 px-4 py-4 border-b border-white/5">
-        <img src="/logo.png" alt="Sprinkle" width={28} height={28} style={{ width: 28, height: 28, objectFit: 'contain' }} />
+        <img src={`${import.meta.env.BASE_URL}logo.webp`} alt="Sprinkle" width={28} height={28} fetchPriority="high" style={{ width: 28, height: 28, objectFit: 'contain' }} />
         <span className="font-bold text-white text-sm">Sprinkle</span>
         <span className="text-[10px] text-white/30 ml-auto">v1.0</span>
       </div>
@@ -118,13 +120,8 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       <div className="flex-1 flex flex-col min-w-0">
         {/* Mobile header */}
         <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-white/5 bg-[#0f0f0f]">
-          <button onClick={() => setMobileOpen(true)} className="text-white/60">
-            <Menu className="w-5 h-5" />
-          </button>
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-[#a8ff3e] flex items-center justify-center">
-              <Sprout className="w-3.5 h-3.5 text-black" />
-            </div>
+            <img src={`${import.meta.env.BASE_URL}logo.webp`} alt="Sprinkle" width={24} height={24} style={{ objectFit: 'contain' }} />
             <span className="font-bold text-sm">Sprinkle</span>
           </div>
           <div className="ml-auto text-[10px] text-white/30 font-mono">{shortAddr}</div>
@@ -136,18 +133,18 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      {/* Mobile bottom nav */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-[#0f0f0f] border-t border-white/5 flex justify-around px-2 py-2 z-40">
-        {NAV.slice(0, 5).map(({ href, label, icon: Icon }) => {
+      {/* Mobile bottom nav — horizontally scrollable, shows all pages */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-[#0f0f0f]/95 backdrop-blur border-t border-white/5 flex overflow-x-auto z-40 px-1 py-1.5 gap-0.5 scrollbar-none">
+        {NAV.map(({ href, label, icon: Icon }) => {
           const active = href === '/app' ? location === '/app' || location === '/app/' : location.startsWith(href);
           return (
             <Link key={href} href={href}>
               <div className={cn(
-                'flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg',
-                active ? 'text-[#a8ff3e]' : 'text-white/40'
+                'flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg shrink-0 transition-colors',
+                active ? 'text-[#a8ff3e] bg-[#a8ff3e]/8' : 'text-white/35 hover:text-white/70'
               )}>
-                <Icon className="w-5 h-5" />
-                <span className="text-[9px]">{label.split(' ')[0]}</span>
+                <Icon className="w-4.5 h-4.5" style={{ width: 18, height: 18 }} />
+                <span className="text-[9px] font-medium whitespace-nowrap">{label.split(' ')[0]}</span>
               </div>
             </Link>
           );
